@@ -1,0 +1,13 @@
+<div class="search-container">
+    <form class="search-form">
+        <input
+            class="search-input"
+            type="search"
+            [(ngModel)]="searchTerm"
+            name="search_input"
+            placeholder="Search your todos..."
+            aria-label="Search todos"
+        />
+        <button class="search-btn" type="button" (click)="onSearch()">Search</button>
+    </form>
+</div>

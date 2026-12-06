@@ -1,0 +1,74 @@
+<div class="backBtn">
+    <a routerLink="/">&larr; Back to Todo List</a>
+</div>
+<div class="todo-form-container">
+    <div class="form-header">
+        <h2>{{ initialTodo ? 'Edit Todo' : 'Add New Todo' }}</h2>
+    </div>
+
+
+    <form class="todo-form" [formGroup]="todoForm" (ngSubmit)="onSubmit()" novalidate>
+        <!-- Title -->
+        <div class="form-group">
+            <label for="todoTitle">Title *</label>
+            <input type="text" id="todoTitle" placeholder="e.g., Finish Angular Reactive Forms"
+                formControlName="title" />
+            @if ((todoForm.controls.title.invalid && todoForm.controls.title.touched)) {
+            <span style="color: red;">Title is required.</span>
+            }
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+            <label for="todoDescription">Description</label>
+            <textarea id="todoDescription" rows="3" placeholder="Add extra details or subtasks..."
+                formControlName="description"></textarea>
+        </div>
+
+        <!-- Due Date & Priority (Side-by-side row) -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="todoDueDate">Due Date</label>
+                <input type="date" id="todoDueDate" formControlName="dueDate" />
+            </div>
+
+            <div class="form-group">
+                <label for="todoPriority">Priority</label>
+                <select id="todoPriority" formControlName="priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Category -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="todoCategory">Category</label>
+                <select id="todoCategory" formControlName="category">
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="learning">Learning</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="todoStatus">Status</label>
+                <select id="todoStatus" formControlName="status">
+                    <option value="new">New</option>
+                    <option value="inProgress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+        </div>
+        @if ((todoForm.controls.dueDate.invalid && todoForm.controls.dueDate.touched)) {
+        <span style="color: red;">Due date is required.</span>
+        }
+        <!-- Submit Button -->
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">Save Todo</button>
+        </div>
+    </form>
+</div>

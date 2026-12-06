@@ -1,0 +1,43 @@
+<div class="todo-container">
+    <div class="header">
+        <h2>✨ My Todo List</h2>
+    </div>
+
+    @if(todos().length >0){
+    <app-search></app-search>
+    }
+    <div class="todo-grid">
+        @for (todo of todos(); track $index) {
+        <div class="todo-card" [class]="'priority-border-' + todo.priority">
+            <div class="card-top">
+                <span class="badge priority-{{ todo.priority }}">
+                    {{todo.status}} ({{ todo.priority }})
+                </span>
+                <span class="badge category-{{ todo.category }}">
+                    {{ todo.category }}
+                </span>
+            </div>
+
+            <h3 class="todo-title">{{ todo.title }}</h3>
+
+            @if (todo.description) {
+            <p class="todo-desc">{{ todo.description }}</p>
+            }
+
+            <div class="card-footer">
+                <span class="due-date">📅 Due: {{ todo.dueDate }}</span>
+
+                <div class="actions">
+                    <button type="button" class="btn-edit" (click)="onEdit($index)">✏️ Edit</button>
+                    <button type="button" class="btn-delete" (click)="onDelete($index)">🗑️ Delete</button>
+                </div>
+            </div>
+
+        </div>
+        } @empty {
+        <div class="empty-state">
+            <p>🎉 All caught up! Click <strong>Add Todo</strong> to create a task.</p>
+        </div>
+        }
+    </div>
+</div>

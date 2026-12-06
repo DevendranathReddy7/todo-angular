@@ -1,0 +1,29 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: blueviolet;
+  padding: 10px 20px;
+  border-bottom: 3px solid #6a1b9a;
+  color: white;
+}
+
+.addTodobtn {
+  background-color: white;
+  border: 2px solid white;
+  color: blueviolet;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.addTodobtn:hover {
+  background-color: #f3e5f5; /* Soft lavender tint */
+  border-color: #f3e5f5;
+}
+
+.addTodobtn:active {
+  transform: scale(0.97);
+}
